@@ -1,4 +1,4 @@
-﻿# Wipro Hybrid Test Automation Framework
+# Wipro Hybrid Test Automation Framework
 
 Java 17, Maven, Selenium, Cucumber, TestNG, REST Assured, Appium, ExtentReports and Logback share one configuration and reporting setup.
 
@@ -45,7 +45,7 @@ SauceDemo provides the web shopping workflow. DummyJSON provides independent pro
 
 ## Limitations
 
-Mobile currently verifies launch only. Web covers login and a cart addition. API covers basic shopping operations and schema validation. Additional checkout, authentication and mobile navigation coverage remains to be implemented. Execution results require a working Maven installation and network access.
+Mobile tests cover catalog, product details, cart and checkout. The Android mobile tests workflow runs an emulator on GitHub Actions and uploads screenshots, Appium logs and reports as android-test-results. Run it manually from Actions or push changes to the mobile tests. Results depend on the emulator workflow succeeding. Web covers login and a cart addition. API covers basic shopping operations and schema validation. Additional checkout, authentication and mobile navigation coverage remains to be implemented. Execution results require a working Maven installation and network access.
 
 ## Author
 
