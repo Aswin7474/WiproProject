@@ -19,7 +19,7 @@ public class MobileSteps {
   } finally {shop.close();}
  }
  @Then("the Android catalog is displayed") public void catalog(){shop.find("productRV");}
- @When("I select the first Android product") public void select(){shop.tap("titleTV");}
+ @When("I select the first Android product") public void select(){shop.tap("productIV");}
  @Then("the Android product details are displayed") public void details(){shop.find("cartBt");shop.find("priceTV");}
  @When("I add the Android product to the cart") public void add(){shop.scrollTap("cartBt");}
  @When("I open the Android cart") public void cart(){shop.tap("cartRL");}
