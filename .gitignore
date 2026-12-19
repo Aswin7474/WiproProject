@@ -1,0 +1,11 @@
+target/
+*.log
+.idea/
+.vscode/
+*.iml
+.env*
+*.apk
+reports/
+logs/
+screenshots/
+__pycache__/
