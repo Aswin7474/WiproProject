@@ -30,23 +30,3 @@ Install Node.js, Android Studio, Android SDK platform tools and an Android emula
     appium driver list --installed
     appium
 
-Download the APK from https://github.com/saucelabs/my-demo-app-android/releases . Set its absolute path in MOBILE_APP. Set MOBILE_DEVICE and MOBILE_URL if needed.
-
-    $env:MOBILE_APP = 'C:\apps\demo.apk'
-    mvn clean test -Pmobile
-
-## Execution and reports
-
-    mvn clean test -Pregression
-
-Regression includes mobile and requires the Android setup. Reports are under target/reports and target/cucumber-*.html. Logs are under target/logs. Failure screenshots are attached to Cucumber and Extent reports when a session exists.
-
-SauceDemo provides the web shopping workflow. DummyJSON provides independent product and cart API examples. The Android app is a separate demo. Comparing catalog and cart behavior across these suites demonstrates framework integration; the applications have separate backends. DummyJSON writes are simulated and do not persist.
-
-## Limitations
-
-Mobile tests cover catalog, product details, cart and checkout. The Android mobile tests workflow runs an emulator on GitHub Actions and uploads screenshots, Appium logs and reports as android-test-results. Run it manually from Actions or push changes to the mobile tests. Results depend on the emulator workflow succeeding. Web covers login and a cart addition. API covers basic shopping operations and schema validation. Additional checkout, authentication and mobile navigation coverage remains to be implemented. Execution results require a working Maven installation and network access.
-
-## Author
-
-Wipro training capstone project. Replace this section with your name before submission.
