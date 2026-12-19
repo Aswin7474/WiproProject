@@ -20,17 +20,20 @@ public class MobileShop {
  }
  private By locator(String id){return AppiumBy.id(PACKAGE+":id/"+id);}
  public WebElement find(String id){
-  return new WebDriverWait(driver,Duration.ofSeconds(35))
+  return new WebDriverWait(driver,Duration.ofSeconds(30))
    .until(ExpectedConditions.visibilityOfElementLocated(locator(id)));
  }
- public void tap(String id){find(id).click();}
- public void fill(String id,String value){var field=find(id);field.clear();field.sendKeys(value);}
- public void scrollTap(String id){
-  try {tap(id);} catch(TimeoutException e){
-   driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId(\""+PACKAGE+":id/"+id+"\"))"));
-   tap(id);
-  }
+ private WebElement reveal(String id){
+  var matches=driver.findElements(locator(id));
+  if(!matches.isEmpty() && matches.get(0).isDisplayed()) return matches.get(0);
+  driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId(\""+PACKAGE+":id/"+id+"\"))"));
+  return find(id);
  }
+ public void tap(String id){find(id).click();}
+ public void fill(String id,String value){
+  var field=reveal(id);field.click();field.clear();field.sendKeys(value);hideKeyboard();
+ }
+ public void scrollTap(String id){reveal(id).click();}
  public void hideKeyboard(){if(driver.isKeyboardShown())driver.hideKeyboard();}
  public byte[] screenshot(){return driver.getScreenshotAs(OutputType.BYTES);}
  public void close(){if(driver!=null){driver.quit();driver=null;}}
