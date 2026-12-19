@@ -1,4 +1,4 @@
-﻿package com.wipro.automation.mobile;
+package com.wipro.automation.mobile;
 import com.wipro.automation.Config;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
